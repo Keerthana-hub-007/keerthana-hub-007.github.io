@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keerthana Ramesh | Portfolio</title>
+  <meta name="description" content="Portfolio of Keerthana Ramesh, computer science student focused on computer networks.">
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --text: #1d2433;
+      --muted: #4a5568;
+      --accent: #1f5fbf;
+      --accent-text: #ffffff;
+      --border: #d9dee8;
+      --hover: #e9eef8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); }
+
+    .container {
+      width: min(1100px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Header and navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      padding: 8px 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible { background: var(--hover); }
+
+    /* Hero */
+    .hero { padding: 56px 0 40px; }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-inline: auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 4px 8px 4px 0;
+      border: 2px solid var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    @media (min-width: 768px) {
+      .hero .container { grid-template-columns: 1.4fr 1fr; }
+      .avatar { margin-inline: 0 0; }
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin: 0 0 20px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .card-grid.three { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p { margin: 0 0 12px; color: var(--muted); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tags li {
+      background: var(--hover);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .card a.card-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+    }
+
+    /* Contact and social links */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Focus styles for keyboard users */
+    a:focus-visible,
+    .btn:focus-visible {
+      outline: 3px solid #f2b705;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="#top" class="logo">Keerthana Ramesh</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="container">
+        <div>
+          <p class="tagline">Computer science student · Computer networks</p>
+          <h1>Hi, I'm Keerthana.</h1>
+          <p>I'm a computer science student studying computer networks. I enjoy building things for the web and learning how systems talk to each other.</p>
+          <a href="#projects" class="btn btn-primary">View my projects</a>
+          <a href="#contact" class="btn btn-outline">Get in touch</a>
+        </div>
+        <div class="avatar" role="img" aria-label="Keerthana Ramesh initials">KR</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2>About me</h2>
+        <div class="card">
+          <p>Write a short paragraph about your background, what you are working on now, and what you want to build next. Keep it to three or four sentences so visitors can read it quickly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="card-grid three">
+          <article class="card">
+            <h3>Languages</h3>
+            <ul class="tags">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Python</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Networking</h3>
+            <ul class="tags">
+              <li>TCP/IP</li>
+              <li>DNS</li>
+              <li>HTTP</li>
+              <li>Wireshark</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tools</h3>
+            <ul class="tags">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>VS Code</li>
+              <li>Linux</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Project name one</h3>
+            <p>One or two sentences on what this project does and what you built or learned from it.</p>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+            </ul>
+            <p><a class="card-link" href="https://github.com/your-username/project-one">View on GitHub</a></p>
+          </article>
+          <article class="card">
+            <h3>Project name two</h3>
+            <p>One or two sentences on what this project does and what you built or learned from it.</p>
+            <ul class="tags">
+              <li>JavaScript</li>
+              <li>Fetch API</li>
+            </ul>
+            <p><a class="card-link" href="https://github.com/your-username/project-two">View on GitHub</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>Open to internships and collaboration. The best way to reach me is by email.</p>
+        <ul class="social-links">
+          <li><a href="mailto:you@example.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Keerthana Ramesh</span>
+      <span>Built with HTML and CSS</span>
+    </div>
+  </footer>
+
+</body>
+</html>
